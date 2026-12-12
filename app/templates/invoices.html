@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Invoices{% endblock %}
+{% block content %}
+<h1>Invoice queue</h1>
+<div class="cards">
+  {% for status in ["PENDING_APPROVAL", "ON_HOLD", "APPROVED", "PAID", "REJECTED"] %}
+  <a class="card" href="/?status={{ status }}" data-testid="card-{{ status }}">
+    <div class="badge {{ status }}">{{ status.replace("_", " ") }}</div>
+    <div><strong data-testid="count-{{ status }}">{{ counts.get(status, {}).get("count", 0) }}</strong> invoices</div>
+  </a>
+  {% endfor %}
+</div>
+{% if status_filter %}<p>Filtered by <strong>{{ status_filter }}</strong> · <a href="/">clear</a></p>{% endif %}
+<table data-testid="invoice-table">
+  <thead><tr><th>ID</th><th>Vendor</th><th>Invoice #</th><th>Date</th><th>PO</th><th>Total</th><th>Status</th><th>Exceptions</th></tr></thead>
+  <tbody>
+  {% for inv in invoices %}
+    <tr data-testid="invoice-row-{{ inv.id }}">
+      <td><a href="/invoices/{{ inv.id }}">{{ inv.id }}</a></td>
+      <td>{{ inv.vendor_id }}</td>
+      <td>{{ inv.invoice_number }}</td>
+      <td>{{ inv.invoice_date }}</td>
+      <td>{{ inv.po_number or "-" }}</td>
+      <td>{{ "{:,.2f}".format(inv.total) }}</td>
+      <td><span class="badge {{ inv.status }}">{{ inv.status }}</span></td>
+      <td>{{ inv.exceptions | map(attribute="code") | join(", ") }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8">No invoices yet. <a href="/invoices/upload">Upload one</a>.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

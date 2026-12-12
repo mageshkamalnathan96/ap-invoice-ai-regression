@@ -1,0 +1,1412 @@
+[
+  {
+    "file": "invoice_001_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "SI-30256",
+      "invoice_date": "2026-09-18",
+      "po_number": "PO-50006",
+      "currency": "CAD",
+      "subtotal": 47500.0,
+      "tax": 6175.0,
+      "total": 53675.0,
+      "lines": [
+        {
+          "item_code": "IT-600",
+          "description": "Rack server",
+          "quantity": 5,
+          "unit_price": 9500.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_002_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "NS5165",
+      "invoice_date": "2026-09-04",
+      "po_number": "PO-50006",
+      "currency": "CAD",
+      "subtotal": 95000.0,
+      "tax": 12350.0,
+      "total": 107350.0,
+      "lines": [
+        {
+          "item_code": "IT-600",
+          "description": "Rack server",
+          "quantity": 10,
+          "unit_price": 9500.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_003_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1001",
+      "invoice_number": "INV-2026-74563",
+      "invoice_date": "2026-09-26",
+      "po_number": "PO-50001",
+      "currency": "CAD",
+      "subtotal": 812.5,
+      "tax": 105.62,
+      "total": 918.12,
+      "lines": [
+        {
+          "item_code": "STL-100",
+          "description": "Steel rods 10mm",
+          "quantity": 65,
+          "unit_price": 12.5
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_004_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "1851",
+      "invoice_date": "2026-09-21",
+      "po_number": "PO-50006",
+      "currency": "CAD",
+      "subtotal": 76000.0,
+      "tax": 9880.0,
+      "total": 85880.0,
+      "lines": [
+        {
+          "item_code": "IT-600",
+          "description": "Rack server",
+          "quantity": 8,
+          "unit_price": 9500.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_005_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "SI-29221",
+      "invoice_date": "2026-10-14",
+      "po_number": "PO-50006",
+      "currency": "CAD",
+      "subtotal": 47500.0,
+      "tax": 6175.0,
+      "total": 53675.0,
+      "lines": [
+        {
+          "item_code": "IT-600",
+          "description": "Rack server",
+          "quantity": 5,
+          "unit_price": 9500.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_006_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1001",
+      "invoice_number": "46082",
+      "invoice_date": "2026-11-17",
+      "po_number": "PO-50001",
+      "currency": "CAD",
+      "subtotal": 340.0,
+      "tax": 44.2,
+      "total": 384.2,
+      "lines": [
+        {
+          "item_code": "STL-200",
+          "description": "Steel plates 4x8",
+          "quantity": 4,
+          "unit_price": 85.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_007_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "INV-2026-50615",
+      "invoice_date": "2026-09-11",
+      "po_number": "PO-50003",
+      "currency": "CAD",
+      "subtotal": 3780.0,
+      "tax": 491.4,
+      "total": 4271.4,
+      "lines": [
+        {
+          "item_code": "IT-510",
+          "description": "Docking station",
+          "quantity": 18,
+          "unit_price": 210.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_008_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1005",
+      "invoice_number": "SI-93349",
+      "invoice_date": "2026-09-09",
+      "po_number": "PO-50005",
+      "currency": "CAD",
+      "subtotal": 32500.0,
+      "tax": 4225.0,
+      "total": 36725.0,
+      "lines": [
+        {
+          "item_code": "LOG-900",
+          "description": "Freight Toronto to Calgary",
+          "quantity": 10,
+          "unit_price": 3250.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_009_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1001",
+      "invoice_number": "SI-14238",
+      "invoice_date": "2026-10-19",
+      "po_number": "PO-50001",
+      "currency": "CAD",
+      "subtotal": 255.0,
+      "tax": 33.15,
+      "total": 288.15,
+      "lines": [
+        {
+          "item_code": "STL-200",
+          "description": "Steel plates 4x8",
+          "quantity": 3,
+          "unit_price": 85.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_010_D.pdf",
+    "layout": "D",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "SI-88841",
+      "invoice_date": "2026-10-05",
+      "po_number": "PO-50003",
+      "currency": "CAD",
+      "subtotal": 19920.0,
+      "tax": 2589.6,
+      "total": 22509.6,
+      "lines": [
+        {
+          "item_code": "IT-510",
+          "description": "Docking station",
+          "quantity": 12,
+          "unit_price": 210.0
+        },
+        {
+          "item_code": "IT-500",
+          "description": "Business laptop",
+          "quantity": 12,
+          "unit_price": 1450.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_011_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "SI-22417",
+      "invoice_date": "2026-10-30",
+      "po_number": "PO-50006",
+      "currency": "CAD",
+      "subtotal": 85500.0,
+      "tax": 11115.0,
+      "total": 96615.0,
+      "lines": [
+        {
+          "item_code": "IT-600",
+          "description": "Rack server",
+          "quantity": 9,
+          "unit_price": 9500.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_012_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1004",
+      "invoice_number": "SI-5207",
+      "invoice_date": "2026-10-11",
+      "po_number": "PO-50004",
+      "currency": "CAD",
+      "subtotal": 1696.4,
+      "tax": 220.53,
+      "total": 1916.93,
+      "lines": [
+        {
+          "item_code": "PKG-001",
+          "description": "Corrugated boxes",
+          "quantity": 864,
+          "unit_price": 1.85
+        },
+        {
+          "item_code": "PKG-002",
+          "description": "Stretch wrap roll",
+          "quantity": 4,
+          "unit_price": 24.5
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_013_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1004",
+      "invoice_number": "28869",
+      "invoice_date": "2026-11-23",
+      "po_number": "PO-50004",
+      "currency": "CAD",
+      "subtotal": 2638.1,
+      "tax": 342.95,
+      "total": 2981.05,
+      "lines": [
+        {
+          "item_code": "PKG-001",
+          "description": "Corrugated boxes",
+          "quantity": 936,
+          "unit_price": 1.85
+        },
+        {
+          "item_code": "PKG-002",
+          "description": "Stretch wrap roll",
+          "quantity": 37,
+          "unit_price": 24.5
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_014_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1004",
+      "invoice_number": "SI-98647",
+      "invoice_date": "2026-11-11",
+      "po_number": "PO-50004",
+      "currency": "CAD",
+      "subtotal": 681.05,
+      "tax": 88.54,
+      "total": 769.59,
+      "lines": [
+        {
+          "item_code": "PKG-002",
+          "description": "Stretch wrap roll",
+          "quantity": 17,
+          "unit_price": 24.5
+        },
+        {
+          "item_code": "PKG-001",
+          "description": "Corrugated boxes",
+          "quantity": 143,
+          "unit_price": 1.85
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_015_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1005",
+      "invoice_number": "NS48447",
+      "invoice_date": "2026-09-29",
+      "po_number": "PO-50005",
+      "currency": "CAD",
+      "subtotal": 32500.0,
+      "tax": 4225.0,
+      "total": 36725.0,
+      "lines": [
+        {
+          "item_code": "LOG-900",
+          "description": "Freight Toronto to Calgary",
+          "quantity": 10,
+          "unit_price": 3250.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_016_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1002",
+      "invoice_number": "SI-90192",
+      "invoice_date": "2026-10-25",
+      "po_number": "PO-50002",
+      "currency": "CAD",
+      "subtotal": 725.97,
+      "tax": 94.38,
+      "total": 820.35,
+      "lines": [
+        {
+          "item_code": "OFF-010",
+          "description": "Printer paper case",
+          "quantity": 8,
+          "unit_price": 42.0
+        },
+        {
+          "item_code": "OFF-020",
+          "description": "Toner cartridge",
+          "quantity": 3,
+          "unit_price": 129.99
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_017_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1005",
+      "invoice_number": "NS70352",
+      "invoice_date": "2026-10-03",
+      "po_number": "PO-50005",
+      "currency": "CAD",
+      "subtotal": 22750.0,
+      "tax": 2957.5,
+      "total": 25707.5,
+      "lines": [
+        {
+          "item_code": "LOG-900",
+          "description": "Freight Toronto to Calgary",
+          "quantity": 7,
+          "unit_price": 3250.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_018_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1005",
+      "invoice_number": "85012",
+      "invoice_date": "2026-10-14",
+      "po_number": "PO-50005",
+      "currency": "CAD",
+      "subtotal": 35750.0,
+      "tax": 4647.5,
+      "total": 40397.5,
+      "lines": [
+        {
+          "item_code": "LOG-900",
+          "description": "Freight Toronto to Calgary",
+          "quantity": 11,
+          "unit_price": 3250.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_019_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1001",
+      "invoice_number": "66612",
+      "invoice_date": "2026-09-23",
+      "po_number": "PO-50001",
+      "currency": "CAD",
+      "subtotal": 1287.5,
+      "tax": 167.38,
+      "total": 1454.88,
+      "lines": [
+        {
+          "item_code": "STL-200",
+          "description": "Steel plates 4x8",
+          "quantity": 15,
+          "unit_price": 85.0
+        },
+        {
+          "item_code": "STL-100",
+          "description": "Steel rods 10mm",
+          "quantity": 1,
+          "unit_price": 12.5
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_020_D.pdf",
+    "layout": "D",
+    "expected": {
+      "vendor_id": "V1005",
+      "invoice_number": "SI-21032",
+      "invoice_date": "2026-10-18",
+      "po_number": "PO-50005",
+      "currency": "CAD",
+      "subtotal": 35750.0,
+      "tax": 4647.5,
+      "total": 40397.5,
+      "lines": [
+        {
+          "item_code": "LOG-900",
+          "description": "Freight Toronto to Calgary",
+          "quantity": 11,
+          "unit_price": 3250.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_021_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1002",
+      "invoice_number": "INV-2026-15662",
+      "invoice_date": "2026-10-17",
+      "po_number": "PO-50002",
+      "currency": "CAD",
+      "subtotal": 1039.92,
+      "tax": 135.19,
+      "total": 1175.11,
+      "lines": [
+        {
+          "item_code": "OFF-020",
+          "description": "Toner cartridge",
+          "quantity": 8,
+          "unit_price": 129.99
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_022_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "INV-2026-12226",
+      "invoice_date": "2026-11-02",
+      "po_number": "PO-50003",
+      "currency": "CAD",
+      "subtotal": 11600.0,
+      "tax": 1508.0,
+      "total": 13108.0,
+      "lines": [
+        {
+          "item_code": "IT-500",
+          "description": "Business laptop",
+          "quantity": 8,
+          "unit_price": 1450.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_023_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1001",
+      "invoice_number": "NS73063",
+      "invoice_date": "2026-09-22",
+      "po_number": "PO-50001",
+      "currency": "CAD",
+      "subtotal": 1062.5,
+      "tax": 138.12,
+      "total": 1200.62,
+      "lines": [
+        {
+          "item_code": "STL-100",
+          "description": "Steel rods 10mm",
+          "quantity": 85,
+          "unit_price": 12.5
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_024_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "58422",
+      "invoice_date": "2026-11-06",
+      "po_number": "PO-50003",
+      "currency": "CAD",
+      "subtotal": 17230.0,
+      "tax": 2239.9,
+      "total": 19469.9,
+      "lines": [
+        {
+          "item_code": "IT-500",
+          "description": "Business laptop",
+          "quantity": 10,
+          "unit_price": 1450.0
+        },
+        {
+          "item_code": "IT-510",
+          "description": "Docking station",
+          "quantity": 13,
+          "unit_price": 210.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_025_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1004",
+      "invoice_number": "INV-2026-45313",
+      "invoice_date": "2026-09-03",
+      "po_number": "PO-50004",
+      "currency": "CAD",
+      "subtotal": 427.35,
+      "tax": 55.56,
+      "total": 482.91,
+      "lines": [
+        {
+          "item_code": "PKG-001",
+          "description": "Corrugated boxes",
+          "quantity": 231,
+          "unit_price": 1.85
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_026_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1005",
+      "invoice_number": "INV-2026-93778",
+      "invoice_date": "2026-11-20",
+      "po_number": "PO-50005",
+      "currency": "CAD",
+      "subtotal": 3250.0,
+      "tax": 422.5,
+      "total": 3672.5,
+      "lines": [
+        {
+          "item_code": "LOG-900",
+          "description": "Freight Toronto to Calgary",
+          "quantity": 1,
+          "unit_price": 3250.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_027_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1001",
+      "invoice_number": "10287",
+      "invoice_date": "2026-11-05",
+      "po_number": "PO-50001",
+      "currency": "CAD",
+      "subtotal": 62.5,
+      "tax": 8.12,
+      "total": 70.62,
+      "lines": [
+        {
+          "item_code": "STL-100",
+          "description": "Steel rods 10mm",
+          "quantity": 5,
+          "unit_price": 12.5
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_028_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1002",
+      "invoice_number": "NS32850",
+      "invoice_date": "2026-10-31",
+      "po_number": "PO-50002",
+      "currency": "CAD",
+      "subtotal": 1547.91,
+      "tax": 201.23,
+      "total": 1749.14,
+      "lines": [
+        {
+          "item_code": "OFF-020",
+          "description": "Toner cartridge",
+          "quantity": 9,
+          "unit_price": 129.99
+        },
+        {
+          "item_code": "OFF-010",
+          "description": "Printer paper case",
+          "quantity": 9,
+          "unit_price": 42.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_029_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1004",
+      "invoice_number": "NS47438",
+      "invoice_date": "2026-10-25",
+      "po_number": "PO-50004",
+      "currency": "CAD",
+      "subtotal": 185.0,
+      "tax": 24.05,
+      "total": 209.05,
+      "lines": [
+        {
+          "item_code": "PKG-001",
+          "description": "Corrugated boxes",
+          "quantity": 100,
+          "unit_price": 1.85
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_030_D.pdf",
+    "layout": "D",
+    "expected": {
+      "vendor_id": "V1004",
+      "invoice_number": "15322",
+      "invoice_date": "2026-10-02",
+      "po_number": "PO-50004",
+      "currency": "CAD",
+      "subtotal": 753.55,
+      "tax": 97.96,
+      "total": 851.51,
+      "lines": [
+        {
+          "item_code": "PKG-001",
+          "description": "Corrugated boxes",
+          "quantity": 63,
+          "unit_price": 1.85
+        },
+        {
+          "item_code": "PKG-002",
+          "description": "Stretch wrap roll",
+          "quantity": 26,
+          "unit_price": 24.5
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_031_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1002",
+      "invoice_number": "NS25050",
+      "invoice_date": "2026-10-06",
+      "po_number": "PO-50002",
+      "currency": "CAD",
+      "subtotal": 389.97,
+      "tax": 50.7,
+      "total": 440.67,
+      "lines": [
+        {
+          "item_code": "OFF-020",
+          "description": "Toner cartridge",
+          "quantity": 3,
+          "unit_price": 129.99
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_032_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1004",
+      "invoice_number": "INV-2026-7630",
+      "invoice_date": "2026-11-23",
+      "po_number": "PO-50004",
+      "currency": "CAD",
+      "subtotal": 839.9,
+      "tax": 109.19,
+      "total": 949.09,
+      "lines": [
+        {
+          "item_code": "PKG-001",
+          "description": "Corrugated boxes",
+          "quantity": 454,
+          "unit_price": 1.85
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_033_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1005",
+      "invoice_number": "SI-54269",
+      "invoice_date": "2026-11-02",
+      "po_number": "PO-50005",
+      "currency": "CAD",
+      "subtotal": 13000.0,
+      "tax": 1690.0,
+      "total": 14690.0,
+      "lines": [
+        {
+          "item_code": "LOG-900",
+          "description": "Freight Toronto to Calgary",
+          "quantity": 4,
+          "unit_price": 3250.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_034_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1004",
+      "invoice_number": "SI-50672",
+      "invoice_date": "2026-09-01",
+      "po_number": "PO-50004",
+      "currency": "CAD",
+      "subtotal": 98.0,
+      "tax": 12.74,
+      "total": 110.74,
+      "lines": [
+        {
+          "item_code": "PKG-002",
+          "description": "Stretch wrap roll",
+          "quantity": 4,
+          "unit_price": 24.5
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_035_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1004",
+      "invoice_number": "NS21289",
+      "invoice_date": "2026-09-25",
+      "po_number": "PO-50004",
+      "currency": "CAD",
+      "subtotal": 2006.9,
+      "tax": 260.9,
+      "total": 2267.8,
+      "lines": [
+        {
+          "item_code": "PKG-002",
+          "description": "Stretch wrap roll",
+          "quantity": 28,
+          "unit_price": 24.5
+        },
+        {
+          "item_code": "PKG-001",
+          "description": "Corrugated boxes",
+          "quantity": 714,
+          "unit_price": 1.85
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_036_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "INV-2026-99038",
+      "invoice_date": "2026-10-11",
+      "po_number": "PO-50003",
+      "currency": "CAD",
+      "subtotal": 27550.0,
+      "tax": 3581.5,
+      "total": 31131.5,
+      "lines": [
+        {
+          "item_code": "IT-500",
+          "description": "Business laptop",
+          "quantity": 19,
+          "unit_price": 1450.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_037_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1001",
+      "invoice_number": "SI-8455",
+      "invoice_date": "2026-11-05",
+      "po_number": "PO-50001",
+      "currency": "CAD",
+      "subtotal": 1445.0,
+      "tax": 187.85,
+      "total": 1632.85,
+      "lines": [
+        {
+          "item_code": "STL-200",
+          "description": "Steel plates 4x8",
+          "quantity": 17,
+          "unit_price": 85.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_038_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1001",
+      "invoice_number": "INV-2026-89501",
+      "invoice_date": "2026-10-01",
+      "po_number": "PO-50001",
+      "currency": "CAD",
+      "subtotal": 962.5,
+      "tax": 125.12,
+      "total": 1087.62,
+      "lines": [
+        {
+          "item_code": "STL-100",
+          "description": "Steel rods 10mm",
+          "quantity": 77,
+          "unit_price": 12.5
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_039_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1004",
+      "invoice_number": "INV-2026-82183",
+      "invoice_date": "2026-09-11",
+      "po_number": "PO-50004",
+      "currency": "CAD",
+      "subtotal": 1097.05,
+      "tax": 142.62,
+      "total": 1239.67,
+      "lines": [
+        {
+          "item_code": "PKG-001",
+          "description": "Corrugated boxes",
+          "quantity": 593,
+          "unit_price": 1.85
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_040_D.pdf",
+    "layout": "D",
+    "expected": {
+      "vendor_id": "V1004",
+      "invoice_number": "52876",
+      "invoice_date": "2026-09-17",
+      "po_number": "PO-50004",
+      "currency": "CAD",
+      "subtotal": 967.75,
+      "tax": 125.81,
+      "total": 1093.56,
+      "lines": [
+        {
+          "item_code": "PKG-002",
+          "description": "Stretch wrap roll",
+          "quantity": 21,
+          "unit_price": 24.5
+        },
+        {
+          "item_code": "PKG-001",
+          "description": "Corrugated boxes",
+          "quantity": 245,
+          "unit_price": 1.85
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_041_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "INV-2026-2220",
+      "invoice_date": "2026-10-29",
+      "po_number": "PO-50006",
+      "currency": "CAD",
+      "subtotal": 57000.0,
+      "tax": 7410.0,
+      "total": 64410.0,
+      "lines": [
+        {
+          "item_code": "IT-600",
+          "description": "Rack server",
+          "quantity": 6,
+          "unit_price": 9500.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_042_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1005",
+      "invoice_number": "SI-67307",
+      "invoice_date": "2026-10-04",
+      "po_number": "PO-50005",
+      "currency": "CAD",
+      "subtotal": 29250.0,
+      "tax": 3802.5,
+      "total": 33052.5,
+      "lines": [
+        {
+          "item_code": "LOG-900",
+          "description": "Freight Toronto to Calgary",
+          "quantity": 9,
+          "unit_price": 3250.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_043_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1002",
+      "invoice_number": "SI-58433",
+      "invoice_date": "2026-11-09",
+      "po_number": "PO-50002",
+      "currency": "CAD",
+      "subtotal": 1657.95,
+      "tax": 215.53,
+      "total": 1873.48,
+      "lines": [
+        {
+          "item_code": "OFF-010",
+          "description": "Printer paper case",
+          "quantity": 24,
+          "unit_price": 42.0
+        },
+        {
+          "item_code": "OFF-020",
+          "description": "Toner cartridge",
+          "quantity": 5,
+          "unit_price": 129.99
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_044_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "87951",
+      "invoice_date": "2026-09-14",
+      "po_number": "PO-50006",
+      "currency": "CAD",
+      "subtotal": 85500.0,
+      "tax": 11115.0,
+      "total": 96615.0,
+      "lines": [
+        {
+          "item_code": "IT-600",
+          "description": "Rack server",
+          "quantity": 9,
+          "unit_price": 9500.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_045_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1002",
+      "invoice_number": "SI-36697",
+      "invoice_date": "2026-10-07",
+      "po_number": "PO-50002",
+      "currency": "CAD",
+      "subtotal": 3185.91,
+      "tax": 414.17,
+      "total": 3600.08,
+      "lines": [
+        {
+          "item_code": "OFF-010",
+          "description": "Printer paper case",
+          "quantity": 48,
+          "unit_price": 42.0
+        },
+        {
+          "item_code": "OFF-020",
+          "description": "Toner cartridge",
+          "quantity": 9,
+          "unit_price": 129.99
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_046_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1005",
+      "invoice_number": "67244",
+      "invoice_date": "2026-11-02",
+      "po_number": "PO-50005",
+      "currency": "CAD",
+      "subtotal": 13000.0,
+      "tax": 1690.0,
+      "total": 14690.0,
+      "lines": [
+        {
+          "item_code": "LOG-900",
+          "description": "Freight Toronto to Calgary",
+          "quantity": 4,
+          "unit_price": 3250.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_047_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "6778",
+      "invoice_date": "2026-09-01",
+      "po_number": "PO-50003",
+      "currency": "CAD",
+      "subtotal": 20300.0,
+      "tax": 2639.0,
+      "total": 22939.0,
+      "lines": [
+        {
+          "item_code": "IT-500",
+          "description": "Business laptop",
+          "quantity": 14,
+          "unit_price": 1450.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_048_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "NS73309",
+      "invoice_date": "2026-11-30",
+      "po_number": "PO-50003",
+      "currency": "CAD",
+      "subtotal": 1260.0,
+      "tax": 163.8,
+      "total": 1423.8,
+      "lines": [
+        {
+          "item_code": "IT-510",
+          "description": "Docking station",
+          "quantity": 6,
+          "unit_price": 210.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_049_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1004",
+      "invoice_number": "SI-72511",
+      "invoice_date": "2026-09-05",
+      "po_number": "PO-50004",
+      "currency": "CAD",
+      "subtotal": 144.3,
+      "tax": 18.76,
+      "total": 163.06,
+      "lines": [
+        {
+          "item_code": "PKG-001",
+          "description": "Corrugated boxes",
+          "quantity": 78,
+          "unit_price": 1.85
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_050_D.pdf",
+    "layout": "D",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "INV-2026-41404",
+      "invoice_date": "2026-10-17",
+      "po_number": "PO-50003",
+      "currency": "CAD",
+      "subtotal": 1050.0,
+      "tax": 136.5,
+      "total": 1186.5,
+      "lines": [
+        {
+          "item_code": "IT-510",
+          "description": "Docking station",
+          "quantity": 5,
+          "unit_price": 210.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_051_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1001",
+      "invoice_number": "74385",
+      "invoice_date": "2026-10-23",
+      "po_number": "PO-50001",
+      "currency": "CAD",
+      "subtotal": 1415.0,
+      "tax": 183.95,
+      "total": 1598.95,
+      "lines": [
+        {
+          "item_code": "STL-100",
+          "description": "Steel rods 10mm",
+          "quantity": 86,
+          "unit_price": 12.5
+        },
+        {
+          "item_code": "STL-200",
+          "description": "Steel plates 4x8",
+          "quantity": 4,
+          "unit_price": 85.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_052_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1005",
+      "invoice_number": "SI-55040",
+      "invoice_date": "2026-09-04",
+      "po_number": "PO-50005",
+      "currency": "CAD",
+      "subtotal": 9750.0,
+      "tax": 1267.5,
+      "total": 11017.5,
+      "lines": [
+        {
+          "item_code": "LOG-900",
+          "description": "Freight Toronto to Calgary",
+          "quantity": 3,
+          "unit_price": 3250.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_053_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1002",
+      "invoice_number": "INV-2026-51140",
+      "invoice_date": "2026-09-05",
+      "po_number": "PO-50002",
+      "currency": "CAD",
+      "subtotal": 1111.95,
+      "tax": 144.55,
+      "total": 1256.5,
+      "lines": [
+        {
+          "item_code": "OFF-020",
+          "description": "Toner cartridge",
+          "quantity": 5,
+          "unit_price": 129.99
+        },
+        {
+          "item_code": "OFF-010",
+          "description": "Printer paper case",
+          "quantity": 11,
+          "unit_price": 42.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_054_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1004",
+      "invoice_number": "NS46830",
+      "invoice_date": "2026-10-10",
+      "po_number": "PO-50004",
+      "currency": "CAD",
+      "subtotal": 1548.45,
+      "tax": 201.3,
+      "total": 1749.75,
+      "lines": [
+        {
+          "item_code": "PKG-001",
+          "description": "Corrugated boxes",
+          "quantity": 837,
+          "unit_price": 1.85
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_055_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1002",
+      "invoice_number": "SI-53227",
+      "invoice_date": "2026-10-13",
+      "po_number": "PO-50002",
+      "currency": "CAD",
+      "subtotal": 1806.0,
+      "tax": 234.78,
+      "total": 2040.78,
+      "lines": [
+        {
+          "item_code": "OFF-010",
+          "description": "Printer paper case",
+          "quantity": 43,
+          "unit_price": 42.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_056_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "NS90065",
+      "invoice_date": "2026-11-08",
+      "po_number": "PO-50003",
+      "currency": "CAD",
+      "subtotal": 2520.0,
+      "tax": 327.6,
+      "total": 2847.6,
+      "lines": [
+        {
+          "item_code": "IT-510",
+          "description": "Docking station",
+          "quantity": 12,
+          "unit_price": 210.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_057_A.pdf",
+    "layout": "A",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "SI-77099",
+      "invoice_date": "2026-10-04",
+      "po_number": "PO-50003",
+      "currency": "CAD",
+      "subtotal": 13050.0,
+      "tax": 1696.5,
+      "total": 14746.5,
+      "lines": [
+        {
+          "item_code": "IT-500",
+          "description": "Business laptop",
+          "quantity": 9,
+          "unit_price": 1450.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_058_B.pdf",
+    "layout": "B",
+    "expected": {
+      "vendor_id": "V1001",
+      "invoice_number": "58199",
+      "invoice_date": "2026-11-17",
+      "po_number": "PO-50001",
+      "currency": "CAD",
+      "subtotal": 1020.0,
+      "tax": 132.6,
+      "total": 1152.6,
+      "lines": [
+        {
+          "item_code": "STL-200",
+          "description": "Steel plates 4x8",
+          "quantity": 12,
+          "unit_price": 85.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_059_C.pdf",
+    "layout": "C",
+    "expected": {
+      "vendor_id": "V1005",
+      "invoice_number": "SI-34386",
+      "invoice_date": "2026-09-06",
+      "po_number": "PO-50005",
+      "currency": "CAD",
+      "subtotal": 32500.0,
+      "tax": 4225.0,
+      "total": 36725.0,
+      "lines": [
+        {
+          "item_code": "LOG-900",
+          "description": "Freight Toronto to Calgary",
+          "quantity": 10,
+          "unit_price": 3250.0
+        }
+      ]
+    }
+  },
+  {
+    "file": "invoice_060_D.pdf",
+    "layout": "D",
+    "expected": {
+      "vendor_id": "V1003",
+      "invoice_number": "SI-48739",
+      "invoice_date": "2026-10-26",
+      "po_number": "PO-50006",
+      "currency": "CAD",
+      "subtotal": 85500.0,
+      "tax": 11115.0,
+      "total": 96615.0,
+      "lines": [
+        {
+          "item_code": "IT-600",
+          "description": "Rack server",
+          "quantity": 9,
+          "unit_price": 9500.0
+        }
+      ]
+    }
+  }
+]

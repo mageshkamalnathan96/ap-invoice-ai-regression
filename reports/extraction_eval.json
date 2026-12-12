@@ -1,0 +1,62 @@
+{
+  "invoices": 60,
+  "llm_provider": "mock",
+  "engines_used": {
+    "rules": 60
+  },
+  "overall_field_accuracy": 0.9875,
+  "per_field_accuracy": {
+    "vendor_id": 0.9,
+    "invoice_number": 1.0,
+    "invoice_date": 1.0,
+    "po_number": 1.0,
+    "subtotal": 1.0,
+    "tax": 1.0,
+    "total": 1.0,
+    "lines": 1.0
+  },
+  "per_layout_accuracy": {
+    "A": 1.0,
+    "B": 1.0,
+    "C": 1.0,
+    "D": 0.875
+  },
+  "failures": [
+    {
+      "file": "invoice_010_D.pdf",
+      "field": "vendor_id",
+      "expected": "V1003",
+      "got": null
+    },
+    {
+      "file": "invoice_020_D.pdf",
+      "field": "vendor_id",
+      "expected": "V1005",
+      "got": null
+    },
+    {
+      "file": "invoice_030_D.pdf",
+      "field": "vendor_id",
+      "expected": "V1004",
+      "got": null
+    },
+    {
+      "file": "invoice_040_D.pdf",
+      "field": "vendor_id",
+      "expected": "V1004",
+      "got": null
+    },
+    {
+      "file": "invoice_050_D.pdf",
+      "field": "vendor_id",
+      "expected": "V1003",
+      "got": null
+    },
+    {
+      "file": "invoice_060_D.pdf",
+      "field": "vendor_id",
+      "expected": "V1003",
+      "got": null
+    }
+  ]
+}

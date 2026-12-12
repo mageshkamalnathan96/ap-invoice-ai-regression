@@ -1,0 +1,853 @@
+{
+  "info": {
+    "name": "AP Invoice Processing - API Regression",
+    "description": "Regression suite for the Maple Ridge AP demo API (fictional data). Run in order: each folder builds on the previous one.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00 Setup",
+      "item": [
+        {
+          "name": "Reset test data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/reset",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "reset"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Invoice date = 3 days ago, so the FUTURE_DATED and STALE checks never trigger",
+                  "const d = new Date(Date.now() - 3*24*60*60*1000);",
+                  "pm.collectionVariables.set('invoiceDate', d.toISOString().slice(0,10));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('App is UP', () => pm.expect(pm.response.json().status).to.eql('UP'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List vendors",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vendors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "vendors"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('5 vendors seeded', () => pm.expect(pm.response.json()).to.have.lengthOf(5));",
+                  "pm.test('Vendor has id and name', () => {",
+                  "  pm.response.json().forEach(v => pm.expect(v).to.include.keys('vendor_id','name','currency'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get PO with goods receipts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/purchase-orders/PO-50002",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "purchase-orders",
+                "PO-50002"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Toner partially received (8 of 10)', () => {",
+                  "  const grnLines = pm.response.json().goods_receipts[0].lines;",
+                  "  pm.expect(grnLines.find(l => l.item_code === 'OFF-020').quantity_received).to.eql(8);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01 Three-way match",
+      "item": [
+        {
+          "name": "Clean invoice goes to approval",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor_id\": \"V1001\",\n  \"invoice_number\": \"PM-INV-1001\",\n  \"invoice_date\": \"{{invoiceDate}}\",\n  \"po_number\": \"PO-50001\",\n  \"currency\": \"CAD\",\n  \"lines\": [\n    {\n      \"item_code\": \"STL-100\",\n      \"description\": \"Steel rods 10mm\",\n      \"quantity\": 100,\n      \"unit_price\": 12.5\n    }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const invoiceSchema = {",
+                  "  type: 'object',",
+                  "  required: ['id','vendor_id','invoice_number','invoice_date','status','approval_level','subtotal','tax','total','exceptions','lines'],",
+                  "  properties: {",
+                  "    id: {type: 'integer'},",
+                  "    status: {enum: ['PENDING_APPROVAL','ON_HOLD','APPROVED','PAID','REJECTED']},",
+                  "    approval_level: {enum: ['AP_CLERK','AP_MANAGER','FINANCE_DIRECTOR','CFO']},",
+                  "    total: {type: 'number'},",
+                  "    exceptions: {type: 'array', items: {type: 'object', required: ['code','severity','message']}}",
+                  "  }",
+                  "};",
+                  "pm.test('Response matches invoice schema', () => pm.response.to.have.jsonSchema(invoiceSchema));",
+                  "pm.test('Response time under 1000 ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Status PENDING_APPROVAL', () => pm.expect(body.status).to.eql('PENDING_APPROVAL'));",
+                  "pm.test('No exceptions', () => pm.expect(body.exceptions).to.be.empty);",
+                  "pm.test('Total includes 13% HST', () => pm.expect(body.total).to.eql(1412.5));",
+                  "pm.test('Routed to AP_CLERK', () => pm.expect(body.approval_level).to.eql('AP_CLERK'));",
+                  "pm.collectionVariables.set('cleanInvoiceId', body.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Price 4% above PO goes on hold",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor_id\": \"V1001\",\n  \"invoice_number\": \"PM-INV-1002\",\n  \"invoice_date\": \"{{invoiceDate}}\",\n  \"po_number\": \"PO-50001\",\n  \"currency\": \"CAD\",\n  \"lines\": [\n    {\n      \"item_code\": \"STL-100\",\n      \"description\": \"Steel rods 10mm\",\n      \"quantity\": 100,\n      \"unit_price\": 13.0\n    }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const invoiceSchema = {",
+                  "  type: 'object',",
+                  "  required: ['id','vendor_id','invoice_number','invoice_date','status','approval_level','subtotal','tax','total','exceptions','lines'],",
+                  "  properties: {",
+                  "    id: {type: 'integer'},",
+                  "    status: {enum: ['PENDING_APPROVAL','ON_HOLD','APPROVED','PAID','REJECTED']},",
+                  "    approval_level: {enum: ['AP_CLERK','AP_MANAGER','FINANCE_DIRECTOR','CFO']},",
+                  "    total: {type: 'number'},",
+                  "    exceptions: {type: 'array', items: {type: 'object', required: ['code','severity','message']}}",
+                  "  }",
+                  "};",
+                  "pm.test('Response matches invoice schema', () => pm.response.to.have.jsonSchema(invoiceSchema));",
+                  "pm.test('Response time under 1000 ms', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test('Status ON_HOLD', () => pm.expect(body.status).to.eql('ON_HOLD'));",
+                  "pm.test('PRICE_VARIANCE raised', () => pm.expect(body.exceptions.map(e => e.code)).to.include('PRICE_VARIANCE'));",
+                  "pm.collectionVariables.set('heldInvoiceId', body.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Quantity above receipt goes on hold",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor_id\": \"V1002\",\n  \"invoice_number\": \"LOP-2001\",\n  \"invoice_date\": \"{{invoiceDate}}\",\n  \"po_number\": \"PO-50002\",\n  \"currency\": \"CAD\",\n  \"lines\": [\n    {\n      \"item_code\": \"OFF-020\",\n      \"description\": \"Toner cartridge\",\n      \"quantity\": 10,\n      \"unit_price\": 129.99\n    }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status ON_HOLD', () => pm.expect(body.status).to.eql('ON_HOLD'));",
+                  "pm.test('QTY_EXCEEDS_RECEIPT raised', () => pm.expect(body.exceptions.map(e => e.code)).to.include('QTY_EXCEEDS_RECEIPT'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 Duplicates",
+      "item": [
+        {
+          "name": "Same invoice number (different format) is rejected",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor_id\": \"V1001\",\n  \"invoice_number\": \"pm inv 1001\",\n  \"invoice_date\": \"{{invoiceDate}}\",\n  \"po_number\": \"PO-50001\",\n  \"currency\": \"CAD\",\n  \"lines\": [\n    {\n      \"item_code\": \"STL-200\",\n      \"description\": \"Steel plates 4x8\",\n      \"quantity\": 1,\n      \"unit_price\": 85.0\n    }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Status REJECTED', () => pm.expect(body.status).to.eql('REJECTED'));",
+                  "pm.test('DUPLICATE_INVOICE is BLOCK severity', () => {",
+                  "  const d = body.exceptions.find(e => e.code === 'DUPLICATE_INVOICE');",
+                  "  pm.expect(d).to.exist;",
+                  "  pm.expect(d.severity).to.eql('BLOCK');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 Approval workflow",
+      "item": [
+        {
+          "name": "Held invoice cannot be approved",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices/{{heldInvoiceId}}/approve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices",
+                "{{heldInvoiceId}}",
+                "approve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approver_role\": \"CFO\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Release hold with reason",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices/{{heldInvoiceId}}/release",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices",
+                "{{heldInvoiceId}}",
+                "release"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Price increase confirmed by buyer\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Back to PENDING_APPROVAL', () => pm.expect(pm.response.json().status).to.eql('PENDING_APPROVAL'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Large invoice needs FINANCE_DIRECTOR",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor_id\": \"V1003\",\n  \"invoice_number\": \"GL-3001\",\n  \"invoice_date\": \"{{invoiceDate}}\",\n  \"po_number\": \"PO-50003\",\n  \"currency\": \"CAD\",\n  \"lines\": [\n    {\n      \"item_code\": \"IT-500\",\n      \"quantity\": 20,\n      \"unit_price\": 1450\n    },\n    {\n      \"item_code\": \"IT-510\",\n      \"quantity\": 20,\n      \"unit_price\": 210\n    }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.test('Routed to FINANCE_DIRECTOR', () => pm.expect(body.approval_level).to.eql('FINANCE_DIRECTOR'));",
+                  "pm.collectionVariables.set('largeInvoiceId', body.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AP_MANAGER cannot approve FINANCE_DIRECTOR invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices/{{largeInvoiceId}}/approve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices",
+                "{{largeInvoiceId}}",
+                "approve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approver_role\": \"AP_MANAGER\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Approve clean invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices/{{cleanInvoiceId}}/approve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices",
+                "{{cleanInvoiceId}}",
+                "approve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approver_role\": \"AP_CLERK\",\n  \"approver_name\": \"postman\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status APPROVED', () => pm.expect(pm.response.json().status).to.eql('APPROVED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Approve released invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices/{{heldInvoiceId}}/approve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices",
+                "{{heldInvoiceId}}",
+                "approve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approver_role\": \"AP_MANAGER\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status APPROVED', () => pm.expect(pm.response.json().status).to.eql('APPROVED'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 Payment run",
+      "item": [
+        {
+          "name": "Payment run pays approved invoices",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/payment-runs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "payment-runs"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const run = pm.response.json();",
+                  "pm.test('Two invoices paid', () => pm.expect(run.paid_count).to.eql(2));",
+                  "pm.test('Total paid = 1412.50 + 1469.00', () => pm.expect(run.total_paid).to.eql(2881.5));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Paid invoice shows PAID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices/{{cleanInvoiceId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices",
+                "{{cleanInvoiceId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status PAID', () => pm.expect(pm.response.json().status).to.eql('PAID'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 Negative tests",
+      "item": [
+        {
+          "name": "Unknown vendor returns 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor_id\": \"V9999\",\n  \"invoice_number\": \"X-1\",\n  \"invoice_date\": \"{{invoiceDate}}\",\n  \"po_number\": \"PO-50001\",\n  \"currency\": \"CAD\",\n  \"lines\": [\n    {\n      \"item_code\": \"STL-100\",\n      \"description\": \"Steel rods 10mm\",\n      \"quantity\": 100,\n      \"unit_price\": 12.5\n    }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Empty lines returns 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor_id\": \"V1001\",\n  \"invoice_number\": \"X-2\",\n  \"invoice_date\": \"{{invoiceDate}}\",\n  \"po_number\": \"PO-50001\",\n  \"currency\": \"CAD\",\n  \"lines\": []\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid date returns 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor_id\": \"V1001\",\n  \"invoice_number\": \"X-3\",\n  \"invoice_date\": \"31/31/2026\",\n  \"po_number\": \"PO-50001\",\n  \"currency\": \"CAD\",\n  \"lines\": [\n    {\n      \"item_code\": \"STL-100\",\n      \"description\": \"Steel rods 10mm\",\n      \"quantity\": 100,\n      \"unit_price\": 12.5\n    }\n  ]\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unknown invoice returns 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/invoices/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "invoices",
+                "999999"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "invoiceDate",
+      "value": ""
+    },
+    {
+      "key": "cleanInvoiceId",
+      "value": ""
+    },
+    {
+      "key": "heldInvoiceId",
+      "value": ""
+    },
+    {
+      "key": "largeInvoiceId",
+      "value": ""
+    }
+  ]
+}

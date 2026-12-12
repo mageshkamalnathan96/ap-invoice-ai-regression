@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Invoice {{ inv.id }}{% endblock %}
+{% block content %}
+{% if message %}<div class="message" data-testid="flash-message">{{ message }}</div>{% endif %}
+<h1>Invoice <span data-testid="invoice-number">{{ inv.invoice_number }}</span></h1>
+<p>Status: <span class="badge {{ inv.status }}" data-testid="invoice-status">{{ inv.status }}</span>
+   · Approval level: <strong data-testid="approval-level">{{ inv.approval_level }}</strong>
+   {% if inv.extraction_engine %}· Read by: <strong data-testid="extraction-engine">{{ inv.extraction_engine }}</strong>{% endif %}</p>
+<p>Vendor <strong data-testid="vendor-id">{{ inv.vendor_id }}</strong> · Date {{ inv.invoice_date }} · PO {{ inv.po_number or "-" }}</p>
+
+<table>
+  <thead><tr><th>Item</th><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead>
+  <tbody>
+  {% for l in inv.lines %}
+    <tr><td>{{ l.item_code }}</td><td>{{ l.description }}</td><td>{{ l.quantity }}</td>
+        <td>{{ "{:,.2f}".format(l.unit_price) }}</td><td>{{ "{:,.2f}".format(l.quantity * l.unit_price) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p>Subtotal {{ "{:,.2f}".format(inv.subtotal) }} · Tax {{ "{:,.2f}".format(inv.tax) }} ·
+   <strong>Total <span data-testid="invoice-total">{{ "{:,.2f}".format(inv.total) }}</span></strong></p>
+
+<h2>Exceptions</h2>
+<ul data-testid="exception-list">
+  {% for e in inv.exceptions %}
+    <li data-testid="exception-{{ e.code }}"><strong>{{ e.code }}</strong> ({{ e.severity }}): {{ e.message }}</li>
+  {% else %}
+    <li data-testid="no-exceptions">None. Invoice passed all checks.</li>
+  {% endfor %}
+</ul>
+
+{% if inv.status == "PENDING_APPROVAL" %}
+<form method="post" action="/invoices/{{ inv.id }}/approve">
+  <select name="approver_role" data-testid="approver-role">
+    {% for r in roles %}<option value="{{ r }}">{{ r }}</option>{% endfor %}
+  </select>
+  <button type="submit" data-testid="approve-button">Approve</button>
+</form>
+{% elif inv.status == "ON_HOLD" %}
+<form method="post" action="/invoices/{{ inv.id }}/release">
+  <input name="reason" placeholder="Reason for releasing the hold" data-testid="release-reason" required minlength="5">
+  <button type="submit" data-testid="release-button">Release hold</button>
+</form>
+{% endif %}
+{% endblock %}

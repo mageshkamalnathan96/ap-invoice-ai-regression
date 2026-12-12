@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Upload invoice{% endblock %}
+{% block content %}
+<h1>Upload a supplier invoice (PDF)</h1>
+{% if error %}<div class="error" data-testid="upload-error">{{ error }}</div>{% endif %}
+<form method="post" action="/invoices/upload" enctype="multipart/form-data">
+  <input type="file" name="file" accept="application/pdf" data-testid="file-input" required>
+  <button type="submit" data-testid="upload-submit">Process invoice</button>
+</form>
+<p>The invoice is read automatically, then checked: three-way match, duplicates, tax, amount anomaly and approval routing.</p>
+{% endblock %}

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Local settings and data
+.env
+*.db
+
+# Test output
+reports/*.xml
+reports/*.html
+newman/
+java-tests/target/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
