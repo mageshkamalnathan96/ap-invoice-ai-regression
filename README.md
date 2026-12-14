@@ -1,6 +1,6 @@
 # AI-Assisted AP Invoice Processing & Regression Test Suite
 
-![CI](https://github.com/YOUR-GITHUB-USERNAME/ap-invoice-ai-regression/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/mageshkamalnathan96/ap-invoice-ai-regression/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/Python-3.12-blue) ![Java](https://img.shields.io/badge/Java-17-orange)
 ![Cucumber](https://img.shields.io/badge/BDD-Cucumber-brightgreen) ![Selenium](https://img.shields.io/badge/UI-Selenium-43B02A)
 ![Postman](https://img.shields.io/badge/API-Postman%20%2F%20Newman-FF6C37) ![Jenkins](https://img.shields.io/badge/CI-Jenkins-D24939)
